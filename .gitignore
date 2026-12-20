@@ -1,0 +1,21 @@
+# 本地环境
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+.env
+.env.*
+# SketchUp、渲染和核查生成的文件
+*.skp
+*.skb
+*.skp~
+*.blend*
+*.zip
+*.log
+/model/geo.bin
+/model/*.csv
+/model/v[0-9]*.jpg
+/model/*.html
