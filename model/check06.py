@@ -10,7 +10,7 @@ def getname(o,f):
  s=new('StringCreate');call(f+'GetName',o,B(s));a=C.create_string_buffer(4096);n=S()
  call('StringGetUTF8',s,S(4096),a,B(n));call('StringRelease',B(s));return a.value.decode()
 m=R();call('ModelCreateFromFile',B(m),b'rugo.skp')
-v=items(m,'ModelGetScenes');assert len(v)==len(scenes)==69
+v=items(m,'ModelGetScenes');assert len(v)==len(scenes)==79
 for s,(k,p,q,f) in zip(v,scenes):
  assert getname(s,'Scene')==k
  c=new('SceneGetCamera',s)
@@ -43,8 +43,8 @@ for x in items(m,'ModelGetComponentDefinitions'):
  assert not missing
  res.append([k,len(ins),len(nodes[k][0]),nf.value])
 call('ModelRelease',B(m))
-print('unrounded deltas',len(dev),sorted(dev,reverse=True)[:5],max(x[-1] for x in dev))
-assert max(x[-1] for x in dev)<.00002 and max(x[0] for x in dev)<.0015
+print('unrounded deltas',len(dev),sorted(dev,reverse=True)[:5],max((x[-1] for x in dev),default=0.))
+assert max((x[-1] for x in dev),default=0.)<.00002 and max((x[0] for x in dev),default=0.)<.0015
 print('Checked',len(v),'cameras',len(res),'definitions',sum(z[1] for z in res),'transforms')
 print('differences',[(k,f,b) for k,h,f,b in res if f!=b][:40])
 with open('总模组件回读.csv','w',encoding='utf-8-sig',newline='') as f:

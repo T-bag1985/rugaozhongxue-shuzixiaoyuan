@@ -19,3 +19,4 @@ Thumbs.db
 /model/*.csv
 /model/v[0-9]*.jpg
 /model/*.html
+/model/glyphs.json

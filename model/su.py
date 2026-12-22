@@ -36,7 +36,7 @@ def cam(eye,look,fov,a=None):
 def write(data,path):
  nodes,colors,tex,scenes,roots=data
  m=new('ModelCreate');e=new('ModelGetEntities',m)
- setter('ModelSetName',m,'江苏省如皋中学 · 街景与看台复核 03')
+ setter('ModelSetName',m,'江苏省如皋中学 · 数字校园 V06 · 2026-12-22')
  setter('ModelSetDescription',m,'航拍与现场影像推定，未实测。尺寸和位置请复核。')
  rend=new('ModelGetRenderingOptions',m)
  for k,v in [('DrawGround',False),('DisplaySketchAxes',False),('DrawHorizon',False),('DrawSilhouettes',False),('DrawHidden',False)]:

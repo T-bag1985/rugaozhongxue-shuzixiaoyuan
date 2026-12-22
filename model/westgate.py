@@ -148,20 +148,6 @@ def rounded(w,d,r,x=0,y=0):
  for j,(a,b) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)]):
   p+=arc(x+a*(w/2-r),y+b*(d/2-r),r,j*90,j*90+90,8)
  return p
-part('分车岛 · 带状花卉')
-for j in range(10):
- t=j*2.4
- cyl(choice(['d3c240','604698','6c559d','e1ca4e','5a4a80']),.25*cos(t),.22*sin(t),.048+rand(.001,.041),.068,.027,5)
-part('分车岛 · 弧角路缘')
-prism('浅石',rounded(11.19,16.5,1.26),.038,.229)
-prism('草浅',rounded(10.72,16.09,1.06),.26,.074)
-def wave(y):return 1.25*sin(y*.529)
-for j in range(36):
- a=-8+j*16/36;b=a+16/36
- for u,v,m in [(-2.54,2.72,'草深'),(-1.28,1.51,'719055')]:
-  z=.339 if u<-2 else .347
-  face(m,(wave(a)+u,a,z),(wave(a)+v,a,z),(wave(b)+v,b,z),(wave(b)+u,b,z))
- for i in range(7):inst('分车岛 · 带状花卉',wave(a)-1.231+i*.423,a+.235,.327,rand(0,180),(.82,.85,.82))
 part('入口 · 桥面道路')
 rect('地砖',-17.25,-41.65,17.25,1,-.896,.945)
 rect('沥青',-17.23,-41.64,17.23,-5.57,.052)
